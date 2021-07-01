@@ -1,1 +1,1 @@
-[TBD]
+# `/v1/organizer`
