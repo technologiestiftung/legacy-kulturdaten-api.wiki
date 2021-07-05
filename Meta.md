@@ -16,7 +16,7 @@ Resource indexes can be sorted. This is possible with the query parameter `sort`
 
 Resource indexes can also be filtered via the query parameter `filter`. Similiar to the sorting functionality, filtering is done by named, chainable filter specs. The value of `filter` is hence a comma-separated list.
 
-**Example**: [`Organizer`](./Organizer.md)s can be filtered by their state. To only retrieve published organizers one could call: [http://beta.api.kulturdaten.berlin/v1/organizer?**filter=published**](http://beta.api.kulturdaten.berlin/v1/organizer?filter=published).
+**Example**: [`Organizer`](./Organizer.md)s can be filtered by their state. To only retrieve published organizers one could call: [http://beta.api.kulturdaten.berlin/v1/organizer?**filter=published**](http://beta.api.kulturdaten.berlin/v1/organizer?filter=status=published).
 
 ## Pagination
 
