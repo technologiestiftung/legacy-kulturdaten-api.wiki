@@ -1,5 +1,5 @@
 - [Documentation](https://github.com/technologiestiftung/kulturdaten-api/wiki/Documentation)
   - Common
-    - Includes, Sorting, Filtering
+    - [Includes, Sorting, Filtering, Pagination](https://github.com/technologiestiftung/kulturdaten-api/wiki/Meta)
   - Resources
     - [Organizer](https://github.com/technologiestiftung/kulturdaten-api/wiki/Organizer)
