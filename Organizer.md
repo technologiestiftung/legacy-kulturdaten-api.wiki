@@ -70,11 +70,11 @@ interface Organizer {
 
 ## Routes
 
-| Parameters | Values                                       |
-| ---------- | -------------------------------------------- |
-| `sort`     | `createdAt`, `updatedAt`, `name`             |
-| `include`  | `*`, `address`, `types`, `subjects`, `links` |
-| `filter`   | `status=published`, `status=draft`           |
+| Parameters | Values                                                                  |
+| ---------- | ----------------------------------------------------------------------- |
+| `sort`     | `createdAt`, `updatedAt`, `name`                                        |
+| `include`  | `*`, `address`, `types`, `subjects`, `links`                            |
+| `filter`   | `status=published`, `status=draft`, `type=<number>`, `subject=<number>` |
 
 ### **GET** `/v1/organizer`
 
