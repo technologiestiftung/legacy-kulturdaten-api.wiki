@@ -3,3 +3,4 @@
     - [Includes, Sorting, Filtering, Pagination](https://github.com/technologiestiftung/kulturdaten-api/wiki/Meta)
   - Resources
     - [Organizer](https://github.com/technologiestiftung/kulturdaten-api/wiki/Organizer)
+    - [Location](https://github.com/technologiestiftung/kulturdaten-api/wiki/Location)
