@@ -41,8 +41,18 @@ interface Organizer {
       {
         id: number;
         type: "organizertype";
-        attributes: {
-          name: string;
+        relations: {
+          translations: [
+            {
+              id: number;
+              type: "organizertypetranslation";
+              attributes: {
+                language: "de" | "en";
+                name?: string;
+                description?: string;
+              };
+            }
+          ];
         };
       }
     ];
@@ -50,8 +60,18 @@ interface Organizer {
       {
         id: number;
         type: "organizersubject";
-        attributes: {
-          name: string;
+        relations: {
+          translations: [
+            {
+              id: number;
+              type: "organizersubjecttranslation";
+              attributes: {
+                language: "de" | "en";
+                name: string;
+                description: string;
+              };
+            }
+          ];
         };
       }
     ];

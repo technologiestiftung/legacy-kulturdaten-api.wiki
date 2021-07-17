@@ -4,3 +4,4 @@
   - Resources
     - [Organizer](https://github.com/technologiestiftung/kulturdaten-api/wiki/Organizer)
     - [Location](https://github.com/technologiestiftung/kulturdaten-api/wiki/Location)
+    - [Offer](https://github.com/technologiestiftung/kulturdaten-api/wiki/Offer)

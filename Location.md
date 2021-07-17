@@ -7,13 +7,24 @@ Every organizer may have one ore more locations in which they make a cultural of
 ```ts
 interface Location {
   id: string;
-  type: "organizer";
+  type: "location";
   attributes: {
     status: "draft" | "published";
     createdAt: string;
     updatedAt: string;
   };
   relations: {
+    translations: [
+      {
+        id: number;
+        type: "locationtranslation";
+        attributes: {
+          language: "de" | "en";
+          name?: string;
+          description?: string;
+        };
+      }
+    ];
     organizer?: Organizer;
     address?: {
       type: "address";
