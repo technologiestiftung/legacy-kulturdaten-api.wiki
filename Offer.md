@@ -69,7 +69,7 @@ interface Offer {
 | Parameters | Values                             |
 | ---------- | ---------------------------------- |
 | `sort`     | `createdAt`, `updatedAt`, `name`   |
-| `include`  | `*`, `dates`                       |
+| `include`  | `*`, `dates`, `media`              |
 | `filter`   | `status=published`, `status=draft` |
 
 ### **GET** `/v1/offer`

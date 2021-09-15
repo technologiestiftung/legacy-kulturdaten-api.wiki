@@ -93,7 +93,7 @@ interface Organizer {
 | Parameters | Values                                                                  |
 | ---------- | ----------------------------------------------------------------------- |
 | `sort`     | `createdAt`, `updatedAt`, `name`                                        |
-| `include`  | `*`, `address`, `types`, `subjects`, `links`                            |
+| `include`  | `*`, `address`, `types`, `subjects`, `links`, `media`                   |
 | `filter`   | `status=published`, `status=draft`, `type=<number>`, `subject=<number>` |
 
 ### **GET** `/v1/organizer`

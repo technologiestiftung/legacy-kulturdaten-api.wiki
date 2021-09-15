@@ -53,7 +53,7 @@ interface Location {
 | Parameters | Values                             |
 | ---------- | ---------------------------------- |
 | `sort`     | `createdAt`, `updatedAt`, `name`   |
-| `include`  | `*`, `address`                     |
+| `include`  | `*`, `address`, `media`            |
 | `filter`   | `status=published`, `status=draft` |
 
 ### **GET** `/v1/location`
