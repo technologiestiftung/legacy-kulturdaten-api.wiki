@@ -1,60 +1,43 @@
 # `/v1/location`
 
-Every organizer may have one ore more locations in which they make a cultural offer.
+Every organizer may have one ore more locations in which they make a cultural offer. Locations differ from the other main entities as it is a polymorphic type. A location can either be a [`VirtualLocation`](./VirtualLocation.md) or a [`PhysicalLocation`](./PhysicalLocation.md). The index endpoint may though return both types in an mixed array.
+
+> **Note**: due to the location being polymorphic you will need to pass in a specific `type` during creation.
 
 ## Resource
 
+| Features                             | Yes / No |
+| ------------------------------------ | -------- |
+| [Allows media](./Media.md)           | Yes      |
+| [Allows links](./Link.md)            | Yes      |
+| [Is taggable](./Tag.md)              | Yes      |
+| [Is translatable](./Translations.md) | Yes      |
+
 ```ts
-interface Location {
+interface Location = {
   id: string;
-  type: "location";
-  attributes: {
+  type: "virtuallocation" | "physicallocation";
+  attributes: (VirtualLocation["attributes"] | PhysicalLocation["attributes"]) & {
     status: "draft" | "published";
     createdAt: string;
     updatedAt: string;
   };
-  relations: {
-    translations: [
-      {
-        id: number;
-        type: "locationtranslation";
-        attributes: {
-          language: "de" | "en";
-          name?: string;
-          description?: string;
-        };
-      }
-    ];
+  relations: (VirtualLocation["relations"] | PhysicalLocation["relations"]) & {
     organizer?: Organizer;
-    address?: {
-      type: "address";
-      attributes: {
-        street1: string;
-        street2?: string;
-        city: string;
-        zipCode: string;
-      };
-    };
-    links?: [
-      {
-        id: number;
-        type: "link";
-        attributes: {
-          url: string;
-        };
-      }
-    ];
+    links?: Link[];
+    media?: Media[];
+    tags?: Tag[];
   };
 }
 ```
 
 ## Routes
 
-| Parameters | Values                             |
-| ---------- | ---------------------------------- |
-| `sort`     | `createdAt`, `updatedAt`, `name`   |
-| `include`  | `*`, `address`, `media`            |
-| `filter`   | `status=published`, `status=draft` |
+| Parameters | Values                                       |
+| ---------- | -------------------------------------------- |
+| `sort`     | `createdAt`, `updatedAt`, `name`             |
+| `include`  | `*`, `organizer`, `address`, `media`, `tags` |
+| `filter`   | `status=published`, `status=draft`           |
 
 ### **GET** `/v1/location`
 
@@ -64,31 +47,55 @@ interface Location {
 {
   "data": [
     {
-      "id": "ckqgddbx8000017ofdxwf7tfj",
-      "type": "location",
+      "id": "cku6t58i1007a19k24kwf26xt",
+      "type": "physicallocation",
       "attributes": {
-        "status": "published",
-        "createdAt": "2021-03-24T06:12:37.608+00:00",
-        "updatedAt": "2021-05-28T02:54:05.564+00:00"
+        "status": "draft",
+        "createdAt": "2021-06-05T04:25:07.487+00:00",
+        "updatedAt": "2021-09-30T10:41:42.235+00:00"
       },
       "relations": {
+        "address": {
+          "id": 263,
+          "type": "address",
+          "attributes": {
+            "street1": "Schöneberger Straße 23A",
+            "street2": null,
+            "city": "Berlin",
+            "zipCode": "10963"
+          }
+        },
         "translations": [
           {
             "id": 1,
             "type": "locationtranslation",
             "attributes": {
               "language": "de",
-              "name": "Deutsche Kinemathek - Museum für Film und Fernsehen",
-              "description": null
+              "name": "Berlin Story Bunker",
+              "description": "Laborum optio possimus rem voluptates voluptatem voluptas voluptatem nobis ipsa. Ab dolor reiciendis cupiditate dolorem voluptatem voluptates expedita quisquam autem. Qui dolorem quod distinctio. Quia qui ea eveniet repellat."
             }
-          },
+          }
+        ]
+      }
+    },
+    {
+      "id": "cku6t58io007b19k2am515lir",
+      "type": "virtuallocation",
+      "attributes": {
+        "url": "https://wilhelm.ch",
+        "status": "published",
+        "createdAt": "2021-06-05T11:43:06.740+00:00",
+        "updatedAt": "2021-09-30T10:41:42.249+00:00"
+      },
+      "relations": {
+        "translations": [
           {
             "id": 2,
             "type": "locationtranslation",
             "attributes": {
-              "language": "en",
-              "name": "Museum of Film and Television Berlin",
-              "description": "Vitae quis sint magnam animi magni sint. Non impedit vero cumque. Voluptas et ipsum dolores placeat molestiae tempore qui ea at. Deserunt nam earum ratione. Consequatur qui unde enim voluptatem nesciunt voluptas ipsam atque ullam. Nostrum amet debitis et quaerat repellat minus."
+              "language": "de",
+              "name": "Forum Willy Brandt Berlin",
+              "description": "Quaerat quod repudiandae et vitae. Veniam consequatur repudiandae repudiandae earum dolorum. Laboriosam ipsa itaque ea repellendus ex."
             }
           }
         ]
@@ -116,15 +123,19 @@ interface Location {
 
 ### **POST** `/v1/location`
 
+> **Important**: You will need to send along a `type` (`virtuallocation` or `physicallocation`) during creation, to make sure validation works.
+
 #### Request
 
 ```json
 {
+  "type": "virtuallocation",
   "attributes": {
-    "name": "New location"
+    "name": "A new virtual location",
+    "url": "https://meet.google.com"
   },
   "relations": {
-    "links": ["http://facebook.new-location.com"]
+    "links": ["http://organization.org"]
   }
 }
 ```
@@ -134,22 +145,31 @@ interface Location {
 ```json
 {
   "data": {
-    "id": "ckq9mgxw70001ev522wasb143",
-    "type": "location",
+    "id": "cku6zlioi00on08tdfvo993na",
+    "type": "virtuallocation",
     "attributes": {
-      "status": "draft",
-      "createdAt": "2021-06-23T17:19:20.000+02:00",
-      "updatedAt": "2021-06-23T17:19:20.000+02:00"
+      "url": "https://meet.google.com",
+      "createdAt": "2021-09-30T13:42:19.602+00:00",
+      "updatedAt": "2021-09-30T13:42:19.602+00:00"
     },
     "relations": {
       "translations": [
         {
-          "id": 92,
+          "id": 263,
           "type": "locationtranslation",
           "attributes": {
-            "language": "en",
-            "name": "New Location",
+            "language": "de",
+            "name": "A new virtual location",
             "description": null
+          }
+        }
+      ],
+      "links": [
+        {
+          "id": 191,
+          "type": "link",
+          "attributes": {
+            "url": "http://organization.org"
           }
         }
       ]

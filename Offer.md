@@ -4,13 +4,22 @@ Organizer can create offers in any of their locations.
 
 ## Resource
 
+| Features                             | Yes / No |
+| ------------------------------------ | -------- |
+| [Allows media](./Media.md)           | Yes      |
+| [Allows links](./Link.md)            | Yes      |
+| [Is taggable](./Tag.md)              | Yes      |
+| [Is translatable](./Translations.md) | Yes      |
+
 ```ts
 interface Offer {
   id: string;
   type: "offer";
   attributes: {
     status: "draft" | "published";
-    recurrenceRule: string;
+    hasFee: boolean | null;
+    needsRegistration: boolean | null;
+    ticketUrl: string | null;
     createdAt: string;
     updatedAt: string;
   };
@@ -23,54 +32,32 @@ interface Offer {
           language: "de" | "en";
           name?: string;
           description?: string;
+          roomDescription?: string;
         };
       }
     ];
     organizer?: Organizer;
     location?: Location;
-    dates?: [
-      {
-        id: number;
-        type: "offerdate";
-        attributes: {
-          startsAt: string;
-          isManual: boolean;
-        };
-        relations: {
-          translations: [
-            {
-              id: number;
-              type: "offerdatetranslation";
-              attributes: {
-                language: "de" | "en";
-                name?: string;
-                description?: string;
-              };
-            }
-          ];
-        };
-      }
-    ];
-    links?: [
-      {
-        id: number;
-        type: "link";
-        attributes: {
-          url: string;
-        };
-      }
-    ];
+    dates?: OfferDate[];
+    links?: Link[];
+    media?: Media[];
+    tags?: Tag[];
+  };
+  meta?: {
+    recurrenceRule: string;
+    startsAt: string;
+    endsAt: string;
   };
 }
 ```
 
 ## Routes
 
-| Parameters | Values                             |
-| ---------- | ---------------------------------- |
-| `sort`     | `createdAt`, `updatedAt`, `name`   |
-| `include`  | `*`, `dates`, `media`              |
-| `filter`   | `status=published`, `status=draft` |
+| Parameters | Values                                             |
+| ---------- | -------------------------------------------------- |
+| `sort`     | `createdAt`, `updatedAt`, `name`                   |
+| `include`  | `*`, `dates`, `media`, `links`, `location`, `tags` |
+| `filter`   | `status=published`, `status=draft`                 |
 
 ### **GET** `/v1/offer`
 
@@ -80,114 +67,75 @@ interface Offer {
 {
   "data": [
     {
-    "id": "ckr55j8h100b8ld52hush3u9m",
-    "type": "offer",
-    "attributes": {
-      "status": "draft",
-      "recurrenceRule": "DTSTART:20210610T181524Z\nRRULE:FREQ=DAILY;BYDAY=FR,TU,WE,SU,SA,MO,TH",
-      "createdAt": "2021-05-27T10:47:17.000+02:00",
-      "updatedAt": "2021-07-15T18:53:51.000+02:00"
-    },
-    "relations": {
-      "translations": [
-        {
-          "id": 5,
-          "type": "offertranslation",
-          "attributes": {
-            "language": "de",
-            "name": "Wolfszeit",
-            "description": null
+      "id": "cku6t5bel00dh19k23e3t50ki",
+      "type": "offer",
+      "attributes": {
+        "status": "published",
+        "hasFee": true,
+        "needsRegistration": true,
+        "isPermanent": true,
+        "ticketUrl": "https://marah.ch",
+        "createdAt": "2021-06-02T13:38:02.814+00:00",
+        "updatedAt": "2021-09-30T10:41:46.004+00:00"
+      },
+      "relations": {
+        "translations": [
+          {
+            "id": 1,
+            "type": "offertranslation",
+            "attributes": {
+              "language": "de",
+              "name": "Die Aufgeregten von Goethe",
+              "description": "Consequatur eos voluptatem iure assumenda praesentium commodi vero velit quaerat. Culpa neque assumenda ratione porro necessitatibus in. Laboriosam perferendis consequatur velit at ad quo incidunt quisquam nemo. Consequatur ut tempora adipisci nostrum. Unde incidunt et molestias velit.",
+              "roomDescription": null
+            }
           }
-        }
-      ],
-      "dates": [
-        {
-          "id": 3,
-          "type": "offerdate",
-          "attributes": {
-            "isManual": 1,
-            "startsAt": "2021-07-16T18:39:41.000+02:00"
-          },
-          "relations": {
-            "translations": [
-              {
-                "id": 3,
-                "type": "offerdatetranslation",
-                "attributes": {
-                  "language": "de",
-                  "name": "Premiere: Wolfszeit",
-                  "description": null
+        ],
+        "dates": [
+          {
+            "id": 1,
+            "type": "offerdate",
+            "attributes": {
+              "status": "scheduled",
+              "startsAt": "2021-10-04T21:15:44.310+00:00",
+              "endsAt": "2021-10-04T23:15:44.310+00:00",
+              "hasFee": true,
+              "needsRegistration": true,
+              "ticketUrl": "https://tizian.info"
+            },
+            "relations": {
+              "translations": [
+                {
+                  "id": 1,
+                  "type": "offerdatetranslation",
+                  "attributes": {
+                    "language": "de",
+                    "name": "Premiere: Die Aufgeregten von Goethe",
+                    "description": "Et perspiciatis vel atque. Magnam est quam est. Nihil vitae non ducimus voluptas excepturi aut voluptatibus et. Quam expedita ad. Dolorem laborum assumenda et. Vel ex fugiat est consequatur voluptatem.",
+                    "roomDescription": "Excepturi rem voluptas aperiam. Et pariatur expedita. Quos debitis tenetur enim suscipit delectus. Eligendi officia alias. Quo et accusamus nulla deserunt. Fuga rem quo nobis eum ullam velit assumenda voluptates temporibus."
+                  }
                 }
-              }
-            ]
+              ]
+            }
           }
-        }
-      ]
+        ]
+      }
     }
   ],
   "links": {
-    "self": "http://beta.api.kulturdaten.berlin/v1/offer/",
-    "first": "http://beta.api.kulturdaten.berlin/v1/offer/?page=1",
+    "self": "http://beta.api.kulturdaten.berlin/v1/offer",
+    "first": "http://beta.api.kulturdaten.berlin/v1/offer?page=1",
     "prev": null,
     "next": null,
-    "last": "http://beta.api.kulturdaten.berlin/v1/offer/?page=1"
+    "last": "http://beta.api.kulturdaten.berlin/v1/offer?page=1"
   },
   "meta": {
     "pages": {
-      "total": 265,
+      "total": 105,
       "perPage": 1000,
       "currentPage": 1,
       "lastPage": 1
     },
-    "language": "de"
-  }
-}
-```
-
-### **POST** `/v1/offer`
-
-#### Request
-
-```json
-{
-  "attributes": {
-    "name": "New offer"
-  },
-  "relations": {
-    "links": ["http://facebook.new-offer.com"]
-  }
-}
-```
-
-#### Response
-
-```json
-{
-  "data": {
-    "id": "ckr7icop10001ecp3cn900ujt",
-    "type": "offer",
-    "attributes": {
-      "status": "draft",
-      "recurrenceRule": null,
-      "createdAt": "2021-07-17T10:28:13.000+02:00",
-      "updatedAt": "2021-07-17T10:28:13.000+02:00"
-    },
-    "relations": {
-      "translations": [
-        {
-          "id": 210,
-          "type": "offertranslation",
-          "attributes": {
-            "language": "de",
-            "name": "New offer",
-            "description": null
-          }
-        }
-      ],
-      "dates": []
-    }
-  },
-  "meta": {
     "language": "de"
   }
 }

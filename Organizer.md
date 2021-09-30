@@ -4,6 +4,13 @@ This is the root entity of kulturdaten.berlin. All other entities (location, off
 
 ## Resource
 
+| Features                             | Yes / No |
+| ------------------------------------ | -------- |
+| [Allows media](./Media.md)           | Yes      |
+| [Allows links](./Link.md)            | Yes      |
+| [Is taggable](./Tag.md)              | Yes      |
+| [Is translatable](./Translations.md) | Yes      |
+
 ```ts
 interface Organizer {
   id: string;
@@ -28,15 +35,7 @@ interface Organizer {
         };
       }
     ];
-    address?: {
-      type: "address";
-      attributes: {
-        street1: string;
-        street2?: string;
-        city: string;
-        zipCode: string;
-      };
-    };
+    address?: Address;
     types?: [
       {
         id: number;
@@ -75,15 +74,9 @@ interface Organizer {
         };
       }
     ];
-    links?: [
-      {
-        id: number;
-        type: "link";
-        attributes: {
-          url: string;
-        };
-      }
-    ];
+    links?: Link[];
+    media?: Media[];
+    tags?: Tag[];
   };
 }
 ```

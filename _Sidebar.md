@@ -1,7 +1,13 @@
 - [Documentation](https://github.com/technologiestiftung/kulturdaten-api/wiki/Home)
   - Common
     - [Includes, Sorting, Filtering, Pagination](https://github.com/technologiestiftung/kulturdaten-api/wiki/Meta)
-  - Resources
+    - [CRUD](https://github.com/technologiestiftung/kulturdaten-api/wiki/CRUD)
+  - Shared Resources
+    - [Address](https://github.com/technologiestiftung/kulturdaten-api/wiki/Address)
+    - [Media](https://github.com/technologiestiftung/kulturdaten-api/wiki/Media)
+    - [Tag](https://github.com/technologiestiftung/kulturdaten-api/wiki/Tag)
+    - [Link](https://github.com/technologiestiftung/kulturdaten-api/wiki/Link)
+  - Main resources
     - [Organizer](https://github.com/technologiestiftung/kulturdaten-api/wiki/Organizer)
     - [Location](https://github.com/technologiestiftung/kulturdaten-api/wiki/Location)
     - [Offer](https://github.com/technologiestiftung/kulturdaten-api/wiki/Offer)
