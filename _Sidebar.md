@@ -10,5 +10,7 @@
   - Main resources
     - [Organizer](https://github.com/technologiestiftung/kulturdaten-api/wiki/Organizer)
     - [Location](https://github.com/technologiestiftung/kulturdaten-api/wiki/Location)
+      - [VirtualLocation](https://github.com/technologiestiftung/kulturdaten-api/wiki/VirtualLocation)
+      - [PhysicalLocation](https://github.com/technologiestiftung/kulturdaten-api/wiki/PhysicalLocation)
     - [Offer](https://github.com/technologiestiftung/kulturdaten-api/wiki/Offer)
       - [OfferDate](https://github.com/technologiestiftung/kulturdaten-api/wiki/OfferDate)
