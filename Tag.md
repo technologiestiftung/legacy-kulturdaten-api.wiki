@@ -41,7 +41,7 @@ To add a tag to another resource you can send a list of tag IDs a long with othe
 | ---------- | ------ |
 | -          | -      |
 
-### **GET** `/v1/tags`
+### **GET** `/v1/tag`
 
 #### Response
 
