@@ -18,8 +18,10 @@ interface Offer {
   attributes: {
     status: "draft" | "published";
     hasFee: boolean | null;
+    isPermanent: boolean | null;
     needsRegistration: boolean | null;
-    ticketUrl: string | null;
+    ticketUrl?: string | null;
+    registrationUrl?: string | null;
     createdAt: string;
     updatedAt: string;
   };

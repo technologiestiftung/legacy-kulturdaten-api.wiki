@@ -1,8 +1,6 @@
 # `/v1/location`
 
-Every organizer may have one ore more locations in which they make a cultural offer. Locations differ from the other main entities as it is a polymorphic type. A location can either be a [`VirtualLocation`](./VirtualLocation.md) or a [`PhysicalLocation`](./PhysicalLocation.md). The index endpoint may though return both types in an mixed array.
-
-> **Note**: due to the location being polymorphic you will need to pass in a specific `type` during creation.
+Every organizer may have one ore more locations in which they make a cultural offer.
 
 ## Resource
 
@@ -16,14 +14,30 @@ Every organizer may have one ore more locations in which they make a cultural of
 ```ts
 interface Location = {
   id: string;
-  type: "virtuallocation" | "physicallocation";
-  attributes: (VirtualLocation["attributes"] | PhysicalLocation["attributes"]) & {
+  type: "location"
+  attributes: {
     status: "draft" | "published";
+    url?: string;
+    rentUrl?: string;
     createdAt: string;
     updatedAt: string;
   };
-  relations: (VirtualLocation["relations"] | PhysicalLocation["relations"]) & {
+  relations: {
     organizer?: Organizer;
+    address?: Address;
+    openingHours?: [
+      {
+        id: number;
+        type: "openinghours";
+        attributes: {
+					weekday: "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday",
+					from: string,
+					to: string
+				}
+      }
+    ];
+    accessibility?: Accessibility;
+    service?: Service;
     links?: Link[];
     media?: Media[];
     tags?: Tag[];
@@ -45,137 +59,236 @@ interface Location = {
 
 ```json
 {
-  "data": [
-    {
-      "id": "cku6t58i1007a19k24kwf26xt",
-      "type": "physicallocation",
-      "attributes": {
-        "status": "draft",
-        "createdAt": "2021-06-05T04:25:07.487+00:00",
-        "updatedAt": "2021-09-30T10:41:42.235+00:00"
-      },
-      "relations": {
-        "address": {
-          "id": 263,
-          "type": "address",
-          "attributes": {
-            "street1": "Schöneberger Straße 23A",
-            "street2": null,
-            "city": "Berlin",
-            "zipCode": "10963"
-          }
-        },
-        "translations": [
-          {
-            "id": 1,
-            "type": "locationtranslation",
-            "attributes": {
-              "language": "de",
-              "name": "Berlin Story Bunker",
-              "description": "Laborum optio possimus rem voluptates voluptatem voluptas voluptatem nobis ipsa. Ab dolor reiciendis cupiditate dolorem voluptatem voluptates expedita quisquam autem. Qui dolorem quod distinctio. Quia qui ea eveniet repellat."
-            }
-          }
-        ]
-      }
-    },
-    {
-      "id": "cku6t58io007b19k2am515lir",
-      "type": "virtuallocation",
-      "attributes": {
-        "url": "https://wilhelm.ch",
-        "status": "published",
-        "createdAt": "2021-06-05T11:43:06.740+00:00",
-        "updatedAt": "2021-09-30T10:41:42.249+00:00"
-      },
-      "relations": {
-        "translations": [
-          {
-            "id": 2,
-            "type": "locationtranslation",
-            "attributes": {
-              "language": "de",
-              "name": "Forum Willy Brandt Berlin",
-              "description": "Quaerat quod repudiandae et vitae. Veniam consequatur repudiandae repudiandae earum dolorum. Laboriosam ipsa itaque ea repellendus ex."
-            }
-          }
-        ]
-      }
-    }
-  ],
-  "links": {
-    "self": "http://beta.api.kulturdaten.berlin/v1/location/",
-    "first": "http://beta.api.kulturdaten.berlin/v1/location/?page=1",
-    "prev": null,
-    "next": null,
-    "last": "http://beta.api.kulturdaten.berlin/v1/location/?page=1"
-  },
-  "meta": {
-    "pages": {
-      "total": 265,
-      "perPage": 1000,
-      "currentPage": 1,
-      "lastPage": 1
-    },
-    "language": "de"
-  }
-}
-```
-
-### **POST** `/v1/location`
-
-> **Important**: You will need to send along a `type` (`virtuallocation` or `physicallocation`) during creation, to make sure validation works.
-
-#### Request
-
-```json
-{
-  "type": "virtuallocation",
-  "attributes": {
-    "name": "A new virtual location",
-    "url": "https://meet.google.com"
-  },
-  "relations": {
-    "links": ["http://organization.org"]
-  }
-}
-```
-
-#### Response
-
-```json
-{
   "data": {
-    "id": "cku6zlioi00on08tdfvo993na",
-    "type": "virtuallocation",
+    "id": "cl14oejxr2uyu0txy9zwpg5sv",
+    "type": "location",
     "attributes": {
-      "url": "https://meet.google.com",
-      "createdAt": "2021-09-30T13:42:19.602+00:00",
-      "updatedAt": "2021-09-30T13:42:19.602+00:00"
+      "status": "draft",
+      "type": "physical",
+      "url": "https://www.technologiestiftung-berlin.de/",
+      "rentUrl": null,
+      "createdAt": "2022-03-24T07:31:22.863+00:00",
+      "updatedAt": "2022-03-24T07:37:37.188+00:00"
     },
     "relations": {
       "translations": [
         {
-          "id": 263,
+          "id": 301,
           "type": "locationtranslation",
           "attributes": {
             "language": "de",
-            "name": "A new virtual location",
-            "description": null
+            "name": "TSB Ausstellungshaus",
+            "description": "Im TSB Ausstellungshaus laden abwechslungsreiche Sonderausstellungen und 19 Dauerausstellungen zu einer erlebnisreichen Entdeckungsreise durch die Kulturgeschichte der Technik ein.",
+            "openingHours": "Bitte beachten Sie die gesonderten Öffnungszeiten an Feiertagen auf unserer Website."
+          }
+        },
+        {
+          "id": 302,
+          "type": "locationtranslation",
+          "attributes": {
+            "language": "de-easy",
+            "name": null,
+            "description": "Im TSB Ausstellungshaus laden verschiedene Sonderausstellungen und 19 Dauerausstellungen zu einer spannenden Entdeckungsreise durch die Kulturgeschichte der Technik ein.",
+            "openingHours": null
+          }
+        },
+        {
+          "id": 303,
+          "type": "locationtranslation",
+          "attributes": {
+            "language": "en",
+            "name": "TSB Exhibition House",
+            "description": "In the TSB Exhibition House, a variety of special exhibitions and 19 permanent exhibitions invite visitors on an eventful journey of discovery through the cultural history of technology.",
+            "openingHours": "Please note the special opening hours on public holidays on our website."
           }
         }
       ],
-      "links": [
+      "openingHours": [
         {
-          "id": 191,
-          "type": "link",
+          "id": 793,
+          "type": "openinghours",
           "attributes": {
-            "url": "http://organization.org"
+            "weekday": "monday",
+            "from": "09:00",
+            "to": "16:00"
+          }
+        },
+        {
+          "id": 794,
+          "type": "openinghours",
+          "attributes": {
+            "weekday": "tuesday",
+            "from": "09:00",
+            "to": "16:00"
+          }
+        },
+        {
+          "id": 795,
+          "type": "openinghours",
+          "attributes": {
+            "weekday": "thursday",
+            "from": "09:00",
+            "to": "16:00"
+          }
+        },
+        {
+          "id": 796,
+          "type": "openinghours",
+          "attributes": {
+            "weekday": "friday",
+            "from": "09:00",
+            "to": "16:00"
+          }
+        },
+        {
+          "id": 797,
+          "type": "openinghours",
+          "attributes": {
+            "weekday": "saturday",
+            "from": "10:00",
+            "to": "20:00"
+          }
+        },
+        {
+          "id": 798,
+          "type": "openinghours",
+          "attributes": {
+            "weekday": "sunday",
+            "from": "10:00",
+            "to": "20:00"
           }
         }
-      ]
+      ],
+      "address": {
+        "id": 252,
+        "type": "address",
+        "attributes": {
+          "street1": "Teststraße 31",
+          "street2": "1. OG",
+          "city": "Berlin",
+          "district": "Tempelhof-Schöneberg",
+          "zipCode": "10823"
+        }
+      },
+      "links": [],
+      "media": [],
+      "tags": [],
+      "organizer": {
+        "id": "cl14o7cj62uqd0txycbfp546k",
+        "type": "organizer",
+        "attributes": {
+          "status": "draft",
+          "homepage": null,
+          "email": null,
+          "phone": null,
+          "createdAt": "2022-03-24T07:25:46.674+00:00",
+          "updatedAt": "2022-03-24T07:25:46.674+00:00"
+        },
+        "relations": {
+          "translations": [
+            {
+              "id": 319,
+              "type": "organizertranslation",
+              "attributes": {
+                "language": "de",
+                "name": null,
+                "description": null
+              }
+            },
+            {
+              "id": 320,
+              "type": "organizertranslation",
+              "attributes": {
+                "language": "de-easy",
+                "name": null,
+                "description": null
+              }
+            },
+            {
+              "id": 321,
+              "type": "organizertranslation",
+              "attributes": {
+                "language": "en",
+                "name": null,
+                "description": null
+              }
+            }
+          ]
+        }
+      },
+      "accessibility": {
+        "id": 253,
+        "type": "accessibility",
+        "relations": {
+          "fields": []
+        }
+      },
+      "service": {
+        "id": 253,
+        "type": "service",
+        "relations": {
+          "fields": [
+            {
+              "id": 1,
+              "type": "servicefield",
+              "attributes": {
+                "type": "string",
+                "key": "services.parking",
+                "value": "[onSite,accessibleParking,bicycleParking]"
+              }
+            },
+            {
+              "id": 2,
+              "type": "servicefield",
+              "attributes": {
+                "type": "string",
+                "key": "services.publicTransport",
+                "value": "U Bayerischer Platz"
+              }
+            },
+            {
+              "id": 3,
+              "type": "servicefield",
+              "attributes": {
+                "type": "string",
+                "key": "services.publicTransport.bus",
+                "value": "100"
+              }
+            },
+            {
+              "id": 4,
+              "type": "servicefield",
+              "attributes": {
+                "type": "string",
+                "key": "services.publicTransport.tram",
+                "value": "M2"
+              }
+            },
+            {
+              "id": 5,
+              "type": "servicefield",
+              "attributes": {
+                "type": "string",
+                "key": "services.publicTransport.sbahn",
+                "value": "S3, S5"
+              }
+            },
+            {
+              "id": 6,
+              "type": "servicefield",
+              "attributes": {
+                "type": "string",
+                "key": "services.publicTransport.ubahn",
+                "value": "U7"
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "meta": {
+    "publishable": true,
     "language": "de"
   }
 }
